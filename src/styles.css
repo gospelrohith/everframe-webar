@@ -1,0 +1,45 @@
+:root { color: #fff8fb; background: #170f18; font-family: Inter, ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100dvh; background: #170f18; }
+button { font: inherit; cursor: pointer; }
+.landing { position: relative; display: flex; min-height: 100dvh; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: max(32px, env(safe-area-inset-top)) 28px max(34px, env(safe-area-inset-bottom)); text-align: center; isolation: isolate; background: radial-gradient(circle at 14% 16%, #66435f 0%, transparent 34%), radial-gradient(circle at 85% 83%, #64424c 0%, transparent 40%), #170f18; }
+.landing::before { position: absolute; z-index: -1; width: min(86vw, 430px); aspect-ratio: 1; border: 1px solid rgb(255 236 244 / 19%); border-radius: 43% 57% 48% 52% / 54% 43% 57% 46%; content: ""; transform: rotate(-16deg); box-shadow: 0 0 90px rgb(255 183 216 / 12%); }
+.theme-birthday { background: radial-gradient(circle at 14% 16%, #633b84 0%, transparent 34%), radial-gradient(circle at 85% 83%, #964b45 0%, transparent 40%), #170f18; }
+.theme-wedding, .theme-anniversary { background: radial-gradient(circle at 14% 16%, #745a61 0%, transparent 34%), radial-gradient(circle at 85% 83%, #4e6675 0%, transparent 40%), #170f18; }
+.theme-travel { background: radial-gradient(circle at 14% 16%, #1d6570 0%, transparent 34%), radial-gradient(circle at 85% 83%, #805a32 0%, transparent 40%), #102126; }
+.eyebrow { margin: 0 0 14px; color: #eec4d6; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.19em; text-transform: uppercase; }
+.title { max-width: 510px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.1rem, 13vw, 5.9rem); font-weight: 400; line-height: 0.94; letter-spacing: -0.055em; text-wrap: balance; }
+.subtitle { max-width: 370px; margin: 24px 0 30px; color: #eedfe7; font-size: 1.05rem; line-height: 1.55; text-wrap: balance; }
+.primary-button, .sound-button { min-height: 54px; border: 1px solid rgb(255 255 255 / 16%); border-radius: 999px; padding: 0 25px; color: #29131f; background: #fff2f7; box-shadow: 0 12px 32px rgb(0 0 0 / 20%); font-size: 0.94rem; font-weight: 750; letter-spacing: 0.025em; text-transform: uppercase; transition: transform 160ms ease, background 160ms ease; }
+.primary-button:active, .sound-button:active { transform: scale(.97); background: #fff; }
+.quiet-note { max-width: 320px; margin: 23px 0 0; color: #d2bbc6; font-size: 0.77rem; line-height: 1.5; }
+.camera-shell { position: fixed; inset: 0; overflow: hidden; background: #080709; }
+.ar-layer { position: absolute; inset: 0; }
+.ar-layer > video, .ar-layer > canvas { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; }
+.camera-header { position: absolute; z-index: 3; top: max(22px, env(safe-area-inset-top)); left: 22px; right: 22px; display: grid; gap: 6px; text-align: center; pointer-events: none; text-shadow: 0 1px 8px #000; }
+.camera-header .eyebrow { margin: 0; color: #fff; }
+.tracking-status { margin: 0; color: #fff; font-size: .94rem; font-weight: 650; }
+.scan-guide { position: absolute; z-index: 2; top: 50%; left: 50%; width: min(72vw, 350px); aspect-ratio: 1.38; border: 2px solid rgb(255 255 255 / 76%); border-radius: 18px; pointer-events: none; transform: translate(-50%, -50%); box-shadow: 0 0 0 100vmax rgb(0 0 0 / 12%), inset 0 0 18px rgb(255 255 255 / 15%); animation: breathe 2s ease-in-out infinite; }
+.sound-button { position: absolute; z-index: 4; right: 18px; bottom: max(22px, env(safe-area-inset-bottom)); min-height: 45px; padding: 0 17px; color: #fff; background: rgb(14 10 15 / 82%); backdrop-filter: blur(12px); font-size: .79rem; }
+.hidden { display: none; }
+.debug-panel { position: absolute; z-index: 9; bottom: 10px; left: 10px; max-width: calc(100% - 20px); border-radius: 7px; padding: 6px 8px; color: #aaffc5; background: rgb(0 0 0 / 70%); font: 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.error-screen { background: radial-gradient(circle at 50% 12%, #552839 0%, transparent 43%), #170f18; }
+@keyframes breathe { 50% { opacity: .6; transform: translate(-50%, -50%) scale(1.025); } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.admin-shell { width: min(100% - 32px, 760px); margin: 0 auto; padding: 48px 0 72px; color: #f8edf2; }
+.admin-shell::before { position: fixed; z-index: -1; inset: 0; background: radial-gradient(circle at 5% 0%, #553452, transparent 34%), #160f18; content: ""; }
+.admin-card { display: grid; gap: 13px; margin: 22px 0; border: 1px solid rgb(255 255 255 / 12%); border-radius: 18px; padding: clamp(20px, 5vw, 32px); background: rgb(38 24 38 / 80%); box-shadow: 0 18px 48px rgb(0 0 0 / 16%); }
+.admin-title h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 7vw, 3rem); font-weight: 400; letter-spacing: -.04em; }
+.admin-title p { margin: 7px 0 8px; color: #d6bac7; line-height: 1.5; }
+.admin-card label { display: grid; gap: 7px; color: #ead9e2; font-size: .82rem; font-weight: 700; letter-spacing: .03em; }
+.admin-card input, .admin-card select { width: 100%; min-height: 45px; border: 1px solid rgb(255 255 255 / 17%); border-radius: 9px; padding: 10px 12px; color: #fff; background: rgb(255 255 255 / 7%); font: inherit; }
+.admin-card option { color: #160f18; }
+.admin-card input[type=file] { padding: 9px; font-size: .82rem; }
+.admin-card .primary-button, .admin-card .secondary-button { justify-self: start; margin-top: 6px; }
+.secondary-button { min-height: 42px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; padding: 0 16px; color: #ffeef6; background: transparent; font-weight: 700; }
+.secondary-button:disabled, .primary-button:disabled { cursor: not-allowed; opacity: .45; }
+.gift-row { width: 100%; border: 0; border-top: 1px solid rgb(255 255 255 / 12%); padding: 16px 0; color: #fff; background: transparent; text-align: left; }
+.gift-row:hover { color: #ffcfe1; }
+.admin-note { margin: 0; color: #cbb6c2; font-size: .84rem; line-height: 1.45; }
+.error-note { color: #ffc5d1; }
+.admin-link { color: #ffcce0; font-size: .9rem; font-weight: 700; }
